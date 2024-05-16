@@ -17,6 +17,7 @@ set(platformtheme_SRCS
     kioopenwith.cpp
     kiodelegate.cpp
     kioopenwithxdp.cpp
+    a11yextension.cpp
 )
 
 if(WITH_X11)
