@@ -71,14 +71,11 @@ private Q_SLOTS:
 
         QString selectNameFilter(QStringLiteral("h2 (*.h)"));
         dialog.selectNameFilter(selectNameFilter);
-        // TODO: Remove these QEXPECT_FAILs once KFileFilter::operator== is fixed in kio.
-        //       It currently does not handle the "no loaded filters" case correctly
-        //       even after early initializeDialog().
-        QEXPECT_FAIL("", "KFileFilter::operator== does not handle the no loaded filters case", Continue);
+
         QCOMPARE(dialog.selectedNameFilter(), selectNameFilter);
 
         dialog.show();
-        QEXPECT_FAIL("", "KFileFilter::operator== does not handle the no loaded filters case", Continue);
+
         QCOMPARE(dialog.selectedNameFilter(), selectNameFilter);
     }
 
