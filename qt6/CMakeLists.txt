@@ -24,6 +24,10 @@ ecm_set_disabled_deprecation_versions(QT 5.15.2
     KF 5.101
 )
 
+if(KF6_VERSION VERSION_GREATER_EQUAL "6.33.0")
+    add_definitions(-DQT_NO_QPAIR)
+endif()
+
 ki18n_install(../po)
 
 add_subdirectory(src)
