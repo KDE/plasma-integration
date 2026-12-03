@@ -307,9 +307,6 @@ void KDEPlatformFileDialogHelper::initializeDialog()
         // so it cant be accidentally changed, and to tell the user it's in directory only mode
         dialog->m_fileWidget->setFilters({KFileFilter::fromMimeType(QStringLiteral("inode/directory"))});
         dialog->m_fileWidget->filterWidget()->setDisabled(true);
-    } else {
-        // Default icon view for files and such
-        dialog->m_fileWidget->setViewMode(KFile::Default);
     }
 }
 
