@@ -303,8 +303,6 @@ void KDEPlatformFileDialogHelper::initializeDialog()
     dialog->m_fileWidget->setSupportedSchemes(schemes);
 
     if (directoryMode) {
-        // We want to always have detail tree view in folder mode
-        dialog->m_fileWidget->setViewMode(KFile::DetailTree);
         // If we're in directory mode, set the filters to directory and disable the filterWidget
         // so it cant be accidentally changed, and to tell the user it's in directory only mode
         dialog->m_fileWidget->setFilters({KFileFilter::fromMimeType(QStringLiteral("inode/directory"))});
