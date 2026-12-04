@@ -4,7 +4,9 @@
     SPDX-License-Identifier: LGPL-2.0-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 */
 
+#include <QCoreApplication>
 #include <QMenu>
+#include <QPointer>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -17,6 +19,9 @@ private Q_SLOTS:
     // test for BUG 365105
     void testMenuRecreate();
     void testAddActionAfterMenuRecreate();
+
+    void testSubMenuDeletedOnDestruction();
+    void testRootMenuOwnedByKsni();
 };
 
 void KDEPlatformSystemTrayIcon_UnitTest::testMenuRecreate()
@@ -85,6 +90,46 @@ void KDEPlatformSystemTrayIcon_UnitTest::testAddActionAfterMenuRecreate()
     QCOMPARE(recreatedMenu->actions().first()->text(), "testAction1");
     QCOMPARE(recreatedMenu->actions().last()->text(), "testAction2");
     QCOMPARE(menuDestroyedSpy.count(), 1);
+}
+
+void KDEPlatformSystemTrayIcon_UnitTest::testSubMenuDeletedOnDestruction()
+{
+    // Submenu mirror QMenus are never handed to KStatusNotifierItem, so the
+    // platform menu must delete them itself (BUG 529835).
+    SystemTrayMenu *subMenu = new SystemTrayMenu();
+    QPointer<QMenu> mirrorMenu = subMenu->menu();
+    QVERIFY(!mirrorMenu.isNull());
+
+    delete subMenu;
+    if (mirrorMenu) {
+        QCoreApplication::sendPostedEvents(mirrorMenu.data(), QEvent::DeferredDelete);
+    }
+    QVERIFY(mirrorMenu.isNull());
+}
+
+void KDEPlatformSystemTrayIcon_UnitTest::testRootMenuOwnedByKsni()
+{
+    KDEPlatformSystemTrayIcon *kpsti = new KDEPlatformSystemTrayIcon();
+    kpsti->init();
+    SystemTrayMenu *rootMenu = qobject_cast<SystemTrayMenu *>(kpsti->createMenu());
+    kpsti->updateMenu(rootMenu);
+
+    QPointer<QMenu> mirrorMenu = rootMenu->menu();
+    QVERIFY(!mirrorMenu.isNull());
+
+    // KStatusNotifierItem owns the root mirror menu, so deleting the platform
+    // menu wrapper must not delete it.
+    delete rootMenu;
+    if (mirrorMenu) {
+        QCoreApplication::sendPostedEvents(mirrorMenu.data(), QEvent::DeferredDelete);
+    }
+    QVERIFY(!mirrorMenu.isNull());
+
+    // Deleting the tray icon (and therefore the SNI) deletes the owned menu.
+    kpsti->cleanup();
+    QVERIFY(mirrorMenu.isNull());
+
+    delete kpsti;
 }
 
 QTEST_MAIN(KDEPlatformSystemTrayIcon_UnitTest)
