@@ -20,6 +20,7 @@ class SystemTrayMenu : public QPlatformMenu
     Q_OBJECT
 public:
     SystemTrayMenu();
+    ~SystemTrayMenu() override;
     void insertMenuItem(QPlatformMenuItem *menuItem, QPlatformMenuItem *before) override;
     QPlatformMenuItem *menuItemAt(int position) const override;
     QPlatformMenuItem *menuItemForTag(quintptr tag) const override;
@@ -36,6 +37,7 @@ public:
     QPlatformMenu *createSubMenu() const override;
 
     QMenu *menu();
+    void setOwnedByKsni(bool owned);
 
 private:
     void createMenu();
@@ -47,6 +49,7 @@ private:
     QVariant m_separatorsCollapsible;
     quintptr m_tag;
     QPointer<QMenu> m_menu;
+    bool m_ownedByKsni = false;
     QList<SystemTrayMenuItem *> m_items;
 };
 

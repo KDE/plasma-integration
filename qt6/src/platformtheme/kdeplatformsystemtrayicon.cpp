@@ -23,6 +23,18 @@ SystemTrayMenu::SystemTrayMenu()
 {
 }
 
+SystemTrayMenu::~SystemTrayMenu()
+{
+    if (m_menu && !m_ownedByKsni) {
+        m_menu->deleteLater();
+    }
+}
+
+void SystemTrayMenu::setOwnedByKsni(bool owned)
+{
+    m_ownedByKsni = owned;
+}
+
 QPlatformMenuItem *SystemTrayMenu::createMenuItem() const
 {
     return new SystemTrayMenuItem();
@@ -344,6 +356,7 @@ void KDEPlatformSystemTrayIcon::updateMenu(QPlatformMenu *menu)
         return;
     }
     if (SystemTrayMenu *ourMenu = qobject_cast<SystemTrayMenu *>(menu)) {
+        ourMenu->setOwnedByKsni(true);
         m_sni->setContextMenu(ourMenu->menu());
     }
 }
