@@ -52,7 +52,7 @@ msgstr "&Jā"
 #, kde-format
 msgctxt "@action:button"
 msgid "Yes to All"
-msgstr "„Jā“ visam"
+msgstr "Jā visiem"
 
 #: platformtheme/kdeplatformtheme.cpp:298
 #, kde-format
@@ -64,7 +64,7 @@ msgstr "&Nē"
 #, kde-format
 msgctxt "@action:button"
 msgid "No to All"
-msgstr "„Nē“ visam"
+msgstr "Nē visiem"
 
 #: platformtheme/kdeplatformtheme.cpp:303
 #, kde-format
