@@ -430,5 +430,3 @@ bool KdePlatformTheme::checkIfThemeExists(const QString &themePath)
 
     return false;
 }
-
-#include "kdeplatformtheme.moc"
