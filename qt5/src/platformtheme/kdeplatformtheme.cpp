@@ -595,7 +595,7 @@ void KdePlatformTheme::setQtQuickControlsTheme()
 {
     // if the user is running only a QGuiApplication, explicitly unset the QQC1 desktop style and use
     // org.kde.breeze style if it's installed.
-    if (!qobject_cast<QApplication *>(qApp)) {
+    if (!qobject_cast<QApplication *>(QCoreApplication::instance())) {
         if (qgetenv("QT_QUICK_CONTROLS_1_STYLE").right(7) == "Desktop") {
             qunsetenv("QT_QUICK_CONTROLS_1_STYLE");
         }
