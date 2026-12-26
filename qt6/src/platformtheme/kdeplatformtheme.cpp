@@ -378,7 +378,7 @@ void KdePlatformTheme::setQtQuickControlsTheme()
     }
 
     // if the user is running only a QGuiApplication, use org.kde.breeze style if it's installed.
-    if (!qobject_cast<QApplication *>(qApp)) {
+    if (!qobject_cast<QApplication *>(QCoreApplication::instance())) {
         // /org/kde/breeze/components is not installed by org.kde.breeze, but the impl folder is
         if (checkIfThemeExists(QStringLiteral("/org/kde/breeze/impl"))) {
             QQuickStyle::setStyle(QStringLiteral("org.kde.breeze"));
