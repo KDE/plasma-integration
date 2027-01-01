@@ -39,3 +39,4 @@ Dependencies:
 Options:
  force-inject-asan: True
  require-passing-tests-on: ['@all']
+ enable-ubsan: true
